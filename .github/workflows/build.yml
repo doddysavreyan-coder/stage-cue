@@ -1,0 +1,21 @@
+name: Build StageCue Windows
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: master
+          path: JUCE
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release --target StageCue_VST3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StageCue-Windows-VST3
+          path: build/StageCue_artefacts/Release/VST3/
+          if-no-files-found: error
